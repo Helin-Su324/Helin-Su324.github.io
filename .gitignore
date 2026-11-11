@@ -23,3 +23,11 @@ desktop.ini
 
 # 生成表格的临时脚本
 .作品集文案与图片对照表.ref/
+
+# 首页背景的原始与旧版素材（仅本地保留）
+images/hero-bg-orig.mp4
+images/hero-bg-castle-old.jpg
+
+# 申请材料（本地生成，不发布到站点）
+Creative-Portfolio-List-Su-Xiaomu.pdf
+_portfolio-list.html

@@ -235,6 +235,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     linear-gradient(to top, rgba(12,12,12,.95) 0%, rgba(12,12,12,.7) 24%, rgba(12,12,12,.26) 56%, rgba(12,12,12,.5) 100%),
     linear-gradient(to right, rgba(12,12,12,.9) 0%, rgba(12,12,12,.52) 36%, rgba(12,12,12,.08) 72%, rgba(12,12,12,.3) 100%);
 }
+/* 首页背景只允许一个画面：视频接管之前不显示静态图，
+   否则会先闪出另一张画（原 hero-bg.jpg），再跳到视频，看着像两段动画串了 */
+.hero .bg.vid-loading{background:var(--bg)}
+.hero .bg.vid-loading img{opacity:0}
+.hero .bg.vid-loading .ph{opacity:1}
+
 /* 全站图片保留原色（不再做灰度），只做轻微对比压暗，保证白字可读 */
 .hero .bg video,
 .hero .bg img{filter:none}
@@ -1533,10 +1539,14 @@ function plainText(el){
     v.preload = 'auto';
     v.src = box.dataset.video || '';
 
-    v.addEventListener('playing', function(){ box.classList.add('has-video'); });
+    v.addEventListener('playing', function(){
+      box.classList.remove('vid-loading');
+      box.classList.add('has-video');
+    });
     v.addEventListener('error', function(){
       box.dataset.vfailed = '1';
       box.classList.remove('has-video');
+      box.classList.remove('vid-loading');
       if(v.parentNode) v.parentNode.removeChild(v);
       box._vid = null;
     });
@@ -1544,6 +1554,8 @@ function plainText(el){
     /* 插到最前面：底色层在渐变遮罩之下，文字才能压住视频 */
     box.insertBefore(v, box.firstChild);
     box._vid = v;
+    /* 视频接管前先把静态图藏起来，避免闪出另一张画 */
+    box.classList.add('vid-loading');
     return v;
   }
 
