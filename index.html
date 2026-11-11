@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Su Xiaomu — Artist &amp; Game Designer</title>
+<meta name="description" content="Portfolio archive of Su Xiaomu — game art, level design, tabletop systems. Four selected projects.">
+<meta name="theme-color" content="#0c0c0c">
+<meta property="og:title" content="Su Xiaomu — Artist &amp; Game Designer">
+<meta property="og:description" content="Portfolio archive. Four selected projects.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0c0c'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23f2f2f2' stroke-width='2'/%3E%3C/svg%3E">
+
+<style>
+/* ==========================================================================
+   SU XIAOMU — PORTFOLIO  (full-screen paged edition)
+   一屏一页：整屏背景大图 + 压在上面的标题 + 右下角详情入口
+   视觉：无彩色灰阶 + 档案式排版（编号 / 大写标签 / 细线 / 反白）
+   改配色：只改 :root 里的颜色变量
+   ========================================================================== */
+
+:root{
+  --bg:      #0c0c0c;
+  --bg-2:    #151515;
+  --bg-3:    #1e1e1e;
+  --ink:     #f2f2f2;
+  --gray-1:  #9a9a9a;
+  --gray-2:  #6b6b6b;
+  --gray-3:  #3a3a3a;
+  --line:    rgba(242,242,242,.13);
+  --line-2:  rgba(242,242,242,.30);
+  --grid:    rgba(242,242,242,.045);
+
+  --sans: "Helvetica Neue", Helvetica, Arial, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, "Courier New", monospace;
+
+  --pad:   clamp(18px, 3.2vw, 56px);
+  --railw: 104px;
+  --maxw:  1440px;
+  --ease:  cubic-bezier(.16, 1, .3, 1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-snap-type:y mandatory;     /* 整站按屏吸附 = 像切 PPT */
+  scroll-behavior:smooth;
+}
+html.locked{overflow:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-left:var(--railw);
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+/* ---------- 标签 / 等宽小字 ---------- */
+.kicker{
+  display:flex;align-items:center;gap:10px;margin:0;
+  font-family:var(--mono);font-size:.625rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gray-2);
+}
+.kicker::before{content:'';width:22px;height:1px;background:var(--line-2);flex:none}
+
+/* ---------- 顶部进度条 ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ink);z-index:400;pointer-events:none}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:300;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding-left:calc(var(--pad) + var(--railw));padding-right:var(--pad);
+  border-bottom:1px solid transparent;
+  transition:background .45s var(--ease),border-color .45s var(--ease),height .45s var(--ease);
+}
+.topbar{background:linear-gradient(to bottom, rgba(12,12,12,.72) 0%, rgba(12,12,12,.3) 62%, rgba(12,12,12,0) 100%)}
+.topbar.scrolled{
+  height:54px;background:rgba(12,12,12,.82);
+  backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);
+  border-bottom-color:var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:26px;height:26px;border:1px solid var(--line-2);flex:none;
+  display:grid;place-items:center;
+  font-family:var(--mono);font-size:.58rem;color:var(--ink);
+  transition:background .35s,color .35s,border-color .35s;
+}
+.brand:hover .brand-mark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.brand-txt em{font-family:var(--mono);font-style:normal;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-2);margin-top:2px}
+
+.topnav{display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);margin-left:auto;margin-right:clamp(20px,4vw,64px)}
+.topnav a{
+  display:flex;align-items:baseline;gap:7px;
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-1);
+  transition:color .3s;
+}
+.topnav a i{font-family:var(--mono);font-style:normal;font-size:.52rem;color:var(--gray-3);transition:color .3s}
+.topnav a:hover{color:var(--ink)}
+.topnav a:hover i{color:var(--gray-1)}
+.topbar-state{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-2);
+}
+.topbar-state .dot{width:5px;height:5px;background:var(--ink);border-radius:50%;animation:blink 3.2s infinite}
+@keyframes blink{0%,70%,100%{opacity:1}85%{opacity:.15}}
+
+/* ---------- 左侧竖向编号栏 ---------- */
+.rail{
+  position:fixed;top:62px;left:0;bottom:0;width:var(--railw);z-index:250;
+  display:flex;flex-direction:column;align-items:center;
+  padding:34px 0 26px;border-right:1px solid var(--line);
+  background:rgba(12,12,12,.55);
+}
+.rail-label{
+  writing-mode:vertical-rl;font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.4em;text-transform:uppercase;color:var(--gray-3);margin:0 0 26px;
+}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;flex:1;width:100%}
+.rail a{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;width:100%}
+.rail a span{font-family:var(--mono);font-size:.66rem;color:var(--gray-3);transition:color .35s}
+.rail a::after{content:'';width:1px;height:0;background:var(--ink);transition:height .45s var(--ease)}
+.rail a.active::after,.rail a:hover::after{height:14px}
+.rail a.active span,.rail a:hover span{color:var(--ink)}
+.rail a b{
+  position:absolute;left:calc(100% + 1px);top:50%;translate:0 -50%;
+  white-space:nowrap;background:var(--ink);color:var(--bg);
+  font-family:var(--mono);font-size:.55rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 9px;opacity:0;pointer-events:none;
+  transition:opacity .25s,translate .3s var(--ease);
+}
+.rail a:hover b{opacity:1;translate:6px -50%}
+.rail-foot{writing-mode:vertical-rl;font-family:var(--mono);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gray-3);margin:0}
+
+/* ---------- 每一屏 ---------- */
+.page{
+  position:relative;
+  height:100svh;min-height:560px;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+/* 进场动画：只有本屏处于视口中才播放 */
+.anim{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.page.active .anim{opacity:1;transform:none}
+.page.active .anim:nth-child(1){transition-delay:.05s}
+.page.active .anim:nth-child(2){transition-delay:.13s}
+.page.active .anim:nth-child(3){transition-delay:.21s}
+.page.active .anim:nth-child(4){transition-delay:.29s}
+.page.active .anim:nth-child(5){transition-delay:.37s}
+.page.active .anim:nth-child(6){transition-delay:.45s}
+
+/* ---------- 背景大图 ---------- */
+.bg{position:absolute;inset:0;margin:0;z-index:0;background:var(--bg-2)}
+.bg img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;filter:contrast(1.03) saturate(.98) brightness(.95);
+  transition:opacity 1s var(--ease),transform 1.4s var(--ease);
+  transform:scale(1.04);
+}
+.bg.has-img img{opacity:1}
+.page.active .bg.has-img img{transform:scale(1)}
+.bg .ph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:74px 74px;
+}
+.bg .ph span{
+  font-family:var(--mono);font-size:clamp(3rem,9vw,8rem);letter-spacing:.06em;
+  color:rgba(242,242,242,.05);
+}
+.bg.has-img .ph{opacity:0}
+.bg::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to top, rgba(12,12,12,.96) 0%, rgba(12,12,12,.58) 32%, rgba(12,12,12,.14) 66%, rgba(12,12,12,.42) 100%),
+    linear-gradient(to right, rgba(12,12,12,.82) 0%, rgba(12,12,12,.16) 56%, rgba(12,12,12,.03) 100%);
+}
+
+/* ---------- 背景视频（首页 / 项目屏通用） ----------
+   把 mp4 放到 images/ 里、文件名写进 figure 的 data-video，就会自动循环播放；
+   文件不存在时静默退回封面图，不会出现坏掉的播放器。
+   想要视频/图片保留彩色：给 <body> 加 class="media-color"  */
+.bg video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;pointer-events:none;
+  filter:contrast(1.03) saturate(.98) brightness(.96);
+  transition:opacity 1.4s var(--ease);
+}
+.bg.has-video video{opacity:1}
+.bg.has-video img{opacity:0}
+.bg.has-video .ph{opacity:0}
+
+/* 封面图本身自带原稿标题时（ProjectAD / Dawnveil 的封面页），
+   左侧压到接近全黑，原稿文字就看不见了，只留右边的画面 —— 避免和网页标题叠字 */
+.bg.veil::after{
+  background:
+    linear-gradient(to top, rgba(12,12,12,.95) 0%, rgba(12,12,12,.52) 28%, rgba(12,12,12,.08) 62%, rgba(12,12,12,.26) 100%),
+    linear-gradient(to right, rgba(12,12,12,1) 0%, rgba(12,12,12,.995) 42%, rgba(12,12,12,.955) 54%, rgba(12,12,12,.6) 64%, rgba(12,12,12,.14) 74%, rgba(12,12,12,.02) 86%, rgba(12,12,12,.14) 100%);
+}
+
+/* 04 / 05 的封面想在左侧保留原稿颜色，只压 20% 黑（原 .veil 是近乎全黑） */
+.bg.veil-soft::after{
+  z-index:4;
+  background:
+    radial-gradient(115% 85% at 0% 0%, rgba(12,12,12,.5) 0%, rgba(12,12,12,.26) 44%, rgba(12,12,12,0) 74%),
+    linear-gradient(to top, rgba(12,12,12,.92) 0%, rgba(12,12,12,.42) 30%, rgba(12,12,12,.05) 64%, rgba(12,12,12,.14) 100%),
+    linear-gradient(to right, rgba(12,12,12,.2) 0%, rgba(12,12,12,.2) 44%, rgba(12,12,12,.19) 56%, rgba(12,12,12,.13) 68%, rgba(12,12,12,.05) 80%, rgba(12,12,12,.02) 90%, rgba(12,12,12,.06) 100%);
+}
+/* 这两张原稿左侧本身烤进了大标题和 Unity 说明，
+   左侧既然不透黑了，就用「磨砂」把原稿文字糊成色块，只留颜色和画面 */
+.bg.veil-soft::before{
+  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+  backdrop-filter:blur(88px) saturate(.95) brightness(.95);
+  -webkit-backdrop-filter:blur(88px) saturate(.95) brightness(.95);
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 56%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.34) 75%,rgba(0,0,0,0) 85%);
+  mask-image:linear-gradient(to right,#000 0%,#000 56%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.34) 75%,rgba(0,0,0,0) 85%);
+}
+
+/* 首页有视频时：遮罩比项目屏轻，画面才透得出来；
+   左下角仍然压得住大字，右侧和上方留亮，形成明暗对比 */
+.hero .bg::after{
+  background:
+    linear-gradient(to bottom, rgba(12,12,12,.82) 0px, rgba(12,12,12,.28) 96px, rgba(12,12,12,0) 190px),
+    linear-gradient(to top, rgba(12,12,12,.95) 0%, rgba(12,12,12,.7) 24%, rgba(12,12,12,.26) 56%, rgba(12,12,12,.5) 100%),
+    linear-gradient(to right, rgba(12,12,12,.9) 0%, rgba(12,12,12,.52) 36%, rgba(12,12,12,.08) 72%, rgba(12,12,12,.3) 100%);
+}
+/* 全站图片保留原色（不再做灰度），只做轻微对比压暗，保证白字可读 */
+.hero .bg video,
+.hero .bg img{filter:none}
+.media-color .bg video,
+.media-color .bg img{filter:none}
+
+/* ---------- 屏内布局 ---------- */
+.pg-inner{
+  position:relative;z-index:2;flex:1;
+  width:100%;max-width:var(--maxw);margin:0 auto;
+  padding:clamp(80px,12vh,140px) var(--pad) clamp(120px,17vh,172px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+
+/* 左下标题块 */
+.pg-copy{max-width:min(760px,72%)}
+.pg-copy .kicker{margin-bottom:clamp(16px,2.4vh,26px)}
+.pg-title{
+  margin:0;
+  font-size:clamp(2.1rem,4.6vw,4.4rem);
+  font-weight:700;line-height:.98;letter-spacing:-.035em;
+  text-transform:uppercase;
+}
+.pg-sub{
+  margin:clamp(16px,2.4vh,24px) 0 0;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gray-1);
+}
+.pg-line{width:64px;height:2px;background:var(--ink);margin:clamp(18px,2.6vh,26px) 0 0}
+.pg-note{
+  margin:clamp(16px,2.2vh,22px) 0 0;max-width:46ch;
+  font-size:clamp(.85rem,.95vw,.94rem);line-height:1.85;color:var(--gray-1);
+}
+/* 项目屏简介 2–4 行，整块上提一档，统一避开底部水印字 */
+.page.project .pg-inner{padding-bottom:clamp(150px,23vh,230px)}
+
+/* 右侧竖排编号 */
+.pg-side{
+  position:absolute;right:var(--pad);bottom:clamp(120px,17vh,172px);
+  display:flex;flex-direction:column;align-items:flex-end;gap:9px;
+  text-align:right;
+}
+.pg-no{
+  font-size:clamp(2.6rem,5.2vw,4.6rem);font-weight:700;line-height:.85;
+  letter-spacing:-.04em;color:var(--ink);
+}
+.pg-count{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--gray-2)}
+.pg-name{
+  max-width:200px;font-family:var(--mono);font-size:.55rem;
+  letter-spacing:.18em;line-height:1.7;text-transform:uppercase;color:var(--gray-1);
+}
+
+/* 右下角：详情入口 */
+.pg-more{
+  position:absolute;right:var(--pad);bottom:clamp(18px,3vh,32px);
+  display:inline-flex;align-items:center;gap:12px;
+  padding:11px 18px;border:1px solid var(--line-2);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);
+  background:rgba(12,12,12,.35);backdrop-filter:blur(6px);
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s,gap .4s var(--ease);
+}
+.pg-more i{font-style:normal;transition:transform .4s var(--ease)}
+.pg-more:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);gap:18px}
+.pg-more:hover i{transform:translate(2px,-2px)}
+
+/* 封面：游戏演示视频入口（点开全屏播放器） */
+.pg-play{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-top:clamp(18px,2.6vh,30px);
+  padding:12px 20px 12px 16px;border:1px solid var(--line-2);
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
+  background:rgba(12,12,12,.32);backdrop-filter:blur(6px);
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s,gap .4s var(--ease);
+}
+.pg-play i{
+  width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;
+  border-color:transparent transparent transparent currentColor;
+  transition:transform .4s var(--ease);
+}
+.pg-play b{font-weight:400;color:var(--gray-2);letter-spacing:.16em}
+.pg-play:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);gap:16px}
+.pg-play:hover b{color:rgba(12,12,12,.62)}
+.pg-play:hover i{transform:translateX(2px)}
+
+/* 底部巨型水印 */
+.pg-mark{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;
+  font-size:clamp(2.2rem,5.2vw,5.2rem);font-weight:700;line-height:1;
+  letter-spacing:-.04em;text-transform:uppercase;
+  color:rgba(242,242,242,.06);white-space:nowrap;overflow:hidden;
+  padding-left:var(--pad);
+}
+
+/* 首屏补充 */
+.hero-face{
+  position:absolute;right:var(--pad);top:50%;translate:0 -50%;
+  width:clamp(220px,22vw,340px);aspect-ratio:4/5;z-index:2;
+  border:1px solid var(--line);overflow:hidden;background:var(--bg-2);
+}
+.hero-face img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .8s var(--ease);
+}
+.hero-face.has-img img{opacity:1}
+.hero-face .ph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:34px 34px;
+}
+.hero-face .ph span{font-family:var(--mono);font-size:.55rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gray-2);opacity:.6}
+.hero-face.has-img .ph{opacity:0}
+
+.hero-stats{
+  position:absolute;right:var(--pad);bottom:clamp(96px,13vh,150px);z-index:2;
+  display:grid;grid-template-columns:repeat(3,auto);gap:clamp(16px,2.4vw,38px);
+  margin:0;padding-top:12px;border-top:1px solid var(--line-2);
+}
+.hero-stats dt{font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-2)}
+.hero-stats dd{margin:5px 0 0;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:6px}
+.hero-stats dd i{width:4px;height:4px;background:var(--ink);border-radius:50%;flex:none}
+
+/* 首屏大标题 */
+.hero-title{
+  margin:0;
+  font-size:clamp(3.4rem,10.4vw,9.6rem);
+  font-weight:700;line-height:.84;letter-spacing:-.045em;text-transform:uppercase;
+}
+.hero-role{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:clamp(22px,3.2vh,34px) 0 0;
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gray-1);
+}
+.hero-role .sep{width:26px;height:1px;background:var(--line-2)}
+
+/* 屏内滚动提示 */
+.scroll-hint{
+  position:absolute;left:50%;bottom:clamp(16px,2.4vh,26px);translate:-50% 0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gray-2);
+}
+.scroll-hint span{display:block;width:1px;height:26px;background:linear-gradient(to bottom,var(--gray-1),transparent);animation:drop 2.4s infinite}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+
+/* 底部信息条（最后一屏） */
+.pg-foot{
+  position:relative;z-index:2;flex:none;
+  width:100%;max-width:var(--maxw);margin:0 auto;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:16px var(--pad) 18px;
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-3);
+}
+
+/* ---------- Profile 屏 ---------- */
+.profile .pg-inner{justify-content:center;padding-bottom:clamp(30px,5vh,60px)}
+.pf-grid{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:74px 74px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 46% 46%, #000 10%, transparent 82%);
+  mask-image:radial-gradient(ellipse 80% 70% at 46% 46%, #000 10%, transparent 82%);
+}
+.profile-title{
+  margin:14px 0 clamp(22px,3.4vh,38px);
+  font-size:clamp(1.9rem,4.2vw,3.6rem);font-weight:700;line-height:1;
+  letter-spacing:-.03em;text-transform:uppercase;
+}
+.profile .kicker{margin:0}
+.profile-grid{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,90px);align-items:start;
+}
+.profile-lead{
+  margin:0 0 clamp(16px,2.4vh,24px);
+  font-size:clamp(1rem,1.7vw,1.34rem);line-height:1.62;letter-spacing:-.01em;
+}
+.profile-txt p{margin:0 0 1em;color:var(--gray-1);font-size:clamp(.84rem,.95vw,.92rem);line-height:1.9;max-width:58ch}
+.profile-txt p:last-child{margin-bottom:0}
+.skills{list-style:none;margin:clamp(18px,2.6vh,28px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gray-1);border:1px solid var(--line);padding:5px 9px;
+  transition:border-color .3s,color .3s,background .3s;
+}
+.skills li:hover{border-color:var(--line-2);color:var(--ink);background:var(--bg-2)}
+
+.facts{margin:0;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--mono);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-3);padding-top:2px}
+.facts dd{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-1)}
+.facts dd a{color:var(--gray-1);border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .3s,border-color .3s}
+.facts dd a:hover{color:var(--ink);border-bottom-color:var(--line-2)}
+.facts + .facts{margin-top:clamp(16px,2.4vh,28px)}
+
+/* ---------- 详情覆盖层（详情页） ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:600;background:var(--bg);
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(1.5%);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s;
+}
+.sheet.on{opacity:1;visibility:visible;transform:none}
+.sheet-bar{
+  flex:none;height:62px;display:flex;align-items:center;gap:clamp(12px,2vw,26px);
+  padding:0 var(--pad);border-bottom:1px solid var(--line);
+  background:rgba(12,12,12,.9);
+}
+.sheet-no{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--gray-2)}
+.sheet-title{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+.sheet-back{
+  display:none;align-items:center;gap:8px;flex:none;
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+  border:1px solid var(--line-2);padding:8px 13px;
+  transition:background .35s,color .35s,border-color .35s;
+}
+.sheet-back.on{display:inline-flex}
+.sheet-back:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet-open{
+  display:none;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+  border:1px solid var(--line-2);padding:8px 13px;white-space:nowrap;
+  transition:background .35s,color .35s,border-color .35s;
+}
+.sheet-open.on{display:inline-flex}
+.sheet-open:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet-open i{font-style:normal}
+.sheet-close{
+  flex:none;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gray-1);
+  border:1px solid var(--line);padding:8px 14px;
+  transition:background .35s,color .35s,border-color .35s;
+}
+.sheet-close:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet-scroll{
+  flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:clamp(22px,3.6vh,44px) var(--pad) clamp(50px,7vh,90px);
+}
+.sheet-inner{width:100%;max-width:1160px;margin:0 auto}
+
+/* 详情抬头 */
+.d-head{padding-bottom:clamp(20px,3vh,32px);border-bottom:1px solid var(--line)}
+.d-title{
+  margin:14px 0 0;font-size:clamp(1.55rem,3.2vw,2.7rem);font-weight:700;
+  line-height:1.04;letter-spacing:-.03em;text-transform:uppercase;
+}
+.d-lead{
+  margin:clamp(16px,2.4vh,24px) 0 0;max-width:68ch;
+  font-size:clamp(.9rem,1.12vw,1.02rem);line-height:1.9;color:var(--gray-1);
+}
+.d-meta{
+  display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,44px);
+  margin:clamp(20px,3vh,30px) 0 0;padding-top:14px;border-top:1px solid var(--line);
+}
+.d-meta div{min-width:96px}
+.d-meta dt{font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-3)}
+.d-meta dd{margin:5px 0 0;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+
+/* 章节目录（自动生成） */
+.d-toc{
+  display:flex;flex-wrap:wrap;gap:7px;
+  margin:clamp(20px,3vh,30px) 0 0;
+}
+.d-toc button{
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray-1);border:1px solid var(--line);padding:6px 10px;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.d-toc button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.d-toc button b{font-weight:500;color:var(--gray-3);margin-right:6px}
+.d-toc button:hover b{color:inherit;opacity:.55}
+
+/* 章节 */
+.chap{margin-top:clamp(30px,5vh,58px);scroll-margin-top:20px}
+.chap-head{display:flex;gap:clamp(10px,1.6vw,18px);align-items:baseline;margin-bottom:13px}
+.chap-no{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--gray-3);flex:none;padding-top:2px}
+.chap h3{margin:0;font-size:clamp(.98rem,1.5vw,1.2rem);font-weight:600;letter-spacing:-.01em}
+.chap-cap{margin:7px 0 0;color:var(--gray-1);font-size:.85rem;line-height:1.85;max-width:64ch}
+
+/* 图片块 */
+.media{position:relative;margin:0;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.media img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;cursor:zoom-in;filter:contrast(1.02) saturate(.99);
+  transition:opacity .6s var(--ease),transform 1s var(--ease);
+}
+.media.has-img img{opacity:1}
+.media.has-img img:hover{transform:scale(1.012)}
+.media .ph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:46px 46px;
+}
+.media .ph span{font-family:var(--mono);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gray-2);opacity:.6}
+.media.has-img .ph{opacity:0}
+.media.cover{width:100%;aspect-ratio:16/9;max-height:58vh}
+.media.shot{width:100%;aspect-ratio:16/9;margin-top:clamp(10px,1.4vw,16px)}
+.media.video{width:100%;aspect-ratio:16/9;margin-top:clamp(10px,1.4vw,18px)}
+.media.video video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;background:#000;transition:opacity .6s var(--ease);
+}
+.media.video iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;
+  opacity:0;transition:opacity .6s var(--ease);background:#000;
+}
+.media.video.has-video video,
+.media.video.has-video iframe{opacity:1}
+.media.video.has-video .ph{opacity:0}
+
+.d-grid{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,68px);margin-top:clamp(24px,3.4vh,40px);
+}
+.d-desc{margin:0;font-size:clamp(.9rem,1.05vw,1rem);line-height:1.95;color:var(--gray-1);max-width:56ch}
+
+/* Other Works：四个小组作品 */
+.works{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(14px,2vw,24px);margin-top:clamp(24px,3.4vh,36px);
+}
+.work{
+  display:flex;flex-direction:column;text-align:left;
+  border:1px solid var(--line);background:var(--bg-2);
+  transition:border-color .4s,transform .5s var(--ease),background .4s;
+}
+.work:hover{border-color:var(--line-2);background:var(--bg-3);transform:translateY(-3px)}
+.work .media{aspect-ratio:16/9;border:0;border-bottom:1px solid var(--line)}
+.work-body{padding:clamp(14px,1.6vw,20px) clamp(14px,1.6vw,20px) clamp(16px,1.8vw,22px);display:flex;flex-direction:column;gap:8px;flex:1}
+.work-year{font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-3)}
+.work h4{margin:0;font-size:clamp(.9rem,1.2vw,1.05rem);font-weight:600;letter-spacing:-.01em;text-transform:uppercase}
+.work p{margin:0;font-size:.78rem;line-height:1.75;color:var(--gray-1)}
+.work .go{
+  margin-top:auto;padding-top:10px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+}
+.work .go i{font-style:normal;transition:transform .4s var(--ease)}
+.work:hover .go i{transform:translate(2px,-2px)}
+
+/* 详情底部：上一项 / 下一项 */
+.d-nav{
+  display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;
+  margin-top:clamp(34px,5vh,58px);padding-top:18px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+}
+.d-nav a{color:var(--gray-1);display:inline-flex;gap:8px;align-items:center;transition:color .3s}
+.d-nav a:hover{color:var(--ink)}
+.d-nav .nxt{margin-left:auto;text-align:right}
+
+/* ---------- 灯箱 ---------- */
+.lb{
+  position:fixed;inset:0;z-index:700;display:grid;place-items:center;padding:clamp(16px,4vw,60px);
+  background:rgba(6,6,6,.96);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid var(--line)}
+.lb-close{
+  position:absolute;top:22px;right:26px;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gray-1);
+  border:1px solid var(--line);padding:8px 14px;transition:color .3s,border-color .3s,background .3s;
+}
+.lb-close:hover{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+
+/* ---------- 视频灯箱（封面 Play demo） ---------- */
+.vmodal{
+  position:fixed;inset:0;z-index:720;display:grid;place-items:center;
+  padding:clamp(16px,4vw,56px);
+  background:rgba(6,6,6,.97);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.vmodal.on{opacity:1;pointer-events:auto}
+.vmodal-box{width:min(1180px,100%);display:flex;flex-direction:column;gap:12px}
+.vmodal-title{
+  margin:0;font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gray-1);padding-right:120px;
+}
+.vmodal video{
+  display:block;width:100%;max-height:76vh;background:#000;
+  border:1px solid var(--line);outline:none;
+}
+.vmodal-close{
+  position:absolute;top:22px;right:26px;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gray-1);
+  border:1px solid var(--line);padding:8px 14px;transition:color .3s,border-color .3s,background .3s;
+}
+.vmodal-close:hover{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+
+/* ---------- 滚轮翻屏：一格一屏，像切 PPT ---------- */
+(function(){
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+
+  /* 小屏是普通滚动，不接管 */
+  var snapOn = function(){ return getComputedStyle(document.documentElement).scrollSnapType !== 'none'; };
+
+  var acc = 0, busy = false, accTimer = null;
+
+  function topOf(el){ return el.getBoundingClientRect().top + window.scrollY; }
+
+  function currentIndex(){
+    var y = window.scrollY + 4, best = 0, min = Infinity;
+    pages.forEach(function(p, i){
+      var d = Math.abs(topOf(p) - y);
+      if(d < min){ min = d; best = i; }
+    });
+    return best;
+  }
+
+  function goTo(i){
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    busy = true;
+    window.scrollTo({top: topOf(pages[i]), behavior:'smooth'});
+    setTimeout(function(){ busy = false; }, 760);
+  }
+
+  window.addEventListener('wheel', function(e){
+    if(!snapOn()) return;
+    if(e.ctrlKey) return;
+    if(e.target.closest && e.target.closest('.sheet, .lb')) return;  /* 详情/灯箱内部自己滚 */
+    if(document.documentElement.classList.contains('locked')) return;
+
+    e.preventDefault();
+
+    acc += e.deltaY;
+    clearTimeout(accTimer);
+    accTimer = setTimeout(function(){ acc = 0; }, 180);
+
+    if(busy) return;
+    if(Math.abs(acc) >= 46){
+      var dir = acc > 0 ? 1 : -1;
+      acc = 0;
+      goTo(currentIndex() + dir);
+    }
+  }, {passive:false});
+
+  /* 键盘：↑ ↓ PageUp PageDown 也一屏一屏翻 */
+  document.addEventListener('keydown', function(e){
+    if(!snapOn()) return;
+    if(document.documentElement.classList.contains('locked')) return;
+    if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'PageDown' && e.key !== 'PageUp') return;
+    var t = e.target;
+    if(t && t.closest && t.closest('input, textarea, select')) return;
+    e.preventDefault();
+    var forward = (e.key === 'ArrowDown' || e.key === 'PageDown');
+    goTo(currentIndex() + (forward ? 1 : -1));
+  });
+})();
+
+/* ---------- 光标 ---------- */
+.cursor{
+  position:fixed;top:0;left:0;width:14px;height:14px;z-index:450;
+  border:1px solid #fff;pointer-events:none;opacity:0;translate:-50% -50%;
+  mix-blend-mode:difference;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease);
+}
+.cursor.on{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width:1179px){
+  :root{--railw:0px}
+  .rail{display:none}
+}
+@media (max-width:1024px){
+  .hero-face{display:none}
+  .hero-stats{left:var(--pad);right:auto;grid-template-columns:repeat(3,1fr);gap:14px;width:calc(100% - var(--pad) * 2);bottom:clamp(50px,7vh,80px)}
+  .pg-copy{max-width:100%}
+  .profile-grid{grid-template-columns:1fr;gap:clamp(24px,3.6vh,40px)}
+  .d-grid{grid-template-columns:1fr;gap:26px}
+  .works{grid-template-columns:1fr}
+}
+
+/* 小屏：关掉整屏吸附，回到普通滚动，避免内容被裁 */
+@media (max-width:860px), (max-height:620px){
+  html{scroll-snap-type:none}
+  .page{height:auto;min-height:0;padding-bottom:0}
+  .pg-inner{padding:96px var(--pad) 44px;justify-content:flex-start;gap:0}
+  .pg-title{font-size:clamp(1.9rem,8.4vw,3rem)}
+  /* 移动端屏幕窄，右侧编号整块隐藏（编号信息已由顶部 PROJECT // 0X 承担） */
+  .pg-side{display:none}
+  .pg-more{position:static;margin-top:26px;align-self:flex-start;background:transparent}
+  .pg-mark{position:static;padding:0 var(--pad) 10px;font-size:clamp(2.2rem,12vw,4rem);opacity:.55}
+  .bg::after{background:linear-gradient(to top, rgba(12,12,12,.98) 0%, rgba(12,12,12,.8) 60%, rgba(12,12,12,.55) 100%)}
+  /* 窄屏上 .veil 的横向压黑撑不住整栏文字，改成整屏压暗 */
+  .bg.veil::after{background:linear-gradient(to top, rgba(12,12,12,.995) 0%, rgba(12,12,12,.95) 55%, rgba(12,12,12,.86) 100%)}
+  /* 窄屏文字铺满整宽，veil-soft 也要压回去，否则白字落在亮画面上 */
+  .bg.veil-soft::after{background:linear-gradient(to top, rgba(12,12,12,.995) 0%, rgba(12,12,12,.95) 55%, rgba(12,12,12,.86) 100%)}
+  .bg.veil-soft::before{display:none}
+  .scroll-hint{display:none}
+  .hero-stats{position:static;margin-top:28px;width:100%}
+  .profile-grid{gap:26px}
+  .facts div{grid-template-columns:78px 1fr}
+  .pg-foot{flex-direction:column;align-items:flex-start;gap:8px}
+  .sheet-bar{height:54px}
+  .chap-head{flex-direction:column;gap:4px}
+}
+@media (max-width:768px){
+  .topbar-state{display:none}
+  .topnav{gap:16px}
+  .topnav a{font-size:.6rem;letter-spacing:.12em;gap:5px}
+  .topnav a i{font-size:.46rem}
+  .brand-txt em{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .anim{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark">SX</span>
+    <span class="brand-txt"><b>Su Xiaomu</b><em>Portfolio 2026</em></span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#p01"><i>01</i>Works</a>
+    <a href="#profile"><i>02</i>Profile</a>
+  </nav>
+  <p class="topbar-state"><span class="dot"></span>Available for work</p>
+</header>
+
+<!-- ================= LEFT RAIL ================= -->
+<aside class="rail" aria-label="Project index">
+  <p class="rail-label">Archive</p>
+  <ol>
+    <li><a href="#p01" data-rail="p01"><span>01</span><b>ProjectAD</b></a></li>
+    <li><a href="#p02" data-rail="p02"><span>02</span><b>Dawnveil</b></a></li>
+    <li><a href="#p03" data-rail="p03"><span>03</span><b>Spore Roamer</b></a></li>
+    <li><a href="#p04" data-rail="p04"><span>04</span><b>Mushrooming</b></a></li>
+    <li><a href="#p05" data-rail="p05"><span>05</span><b>Serene Horizon</b></a></li>
+    <li><a href="#p06" data-rail="p06"><span>06</span><b>Other Works</b></a></li>
+    <li><a href="#profile" data-rail="profile"><span>07</span><b>Profile</b></a></li>
+  </ol>
+  <p class="rail-foot">06 / Projects</p>
+</aside>
+
+<!-- ================= SCREEN 00 — HERO ================= -->
+<section class="page hero" id="top">
+  <!-- 首页背景：把 images/hero-bg.mp4 放进来就会自动循环播放；没有视频则显示 hero-bg.jpg -->
+  <figure class="bg" data-video="images/hero-bg.mp4">
+    <img data-src="images/hero-bg.jpg" alt="">
+    <div class="ph"><span>SX</span></div>
+  </figure>
+
+  <div class="hero-face">
+    <img data-src="images/portrait-web.jpg" alt="Portrait of Su Xiaomu">
+    <div class="ph"><span>Portrait</span></div>
+  </div>
+
+  <div class="pg-inner">
+    <div class="pg-copy">
+      <p class="kicker anim">Portfolio // 2026</p>
+      <h1 class="hero-title anim">Su<br>Xiaomu</h1>
+      <p class="hero-role anim"><span>Artist</span><span class="sep"></span><span>Game Designer</span></p>
+      <p class="pg-note anim">Thanks for visiting my page.</p>
+    </div>
+
+    <dl class="hero-stats anim">
+      <div><dt>Status</dt><dd><i></i>Open</dd></div>
+      <div><dt>Projects</dt><dd>06</dd></div>
+      <div><dt>Since</dt><dd>2022</dd></div>
+    </dl>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">Scroll<span></span></div>
+</section>
+
+<!-- ================= 01 — PROJECTAD ================= -->
+<section class="page project" id="p01">
+  <figure class="bg veil">
+    <img data-src="images/figma/ad-cover.jpg" alt="ProjectAD — The Newsboy and the Smith">
+    <div class="ph"><span>01</span></div>
+  </figure>
+  <div class="pg-inner">
+    <div class="pg-copy">
+      <p class="kicker anim">Project // 01</p>
+      <h2 class="pg-title anim">ProjectAD:<br>The Newsboy<br>and the Smith</h2>
+      <div class="pg-line anim"></div>
+      <p class="pg-sub anim">Designer/Artist · 2023—2026</p>
+      <p class="pg-note anim">This is a science-fiction narrative exploration game set in a city being rebuilt after a revolution against a dystopian order. It combines environmental exploration, pollution-clearing puzzles, and character interactions.</p>
+      <button class="pg-play anim" type="button" data-video="images/video/ad-demo.mp4" data-poster="images/figma/ad-cover.jpg" data-vtitle="ProjectAD: The Newsboy and the Smith — Gameplay Demo"><i aria-hidden="true"></i><span>Play demo</span><b>1:46</b></button>
+    </div>
+    <div class="pg-side">
+      <span class="pg-no">01</span>
+      <span class="pg-count">01 / 06</span>
+      <span class="pg-name">ProjectAD — The Newsboy and the Smith</span>
+    </div>
+    <button class="pg-more" type="button" data-open="p01"><span>Details</span><i>↗</i></button>
+  </div>
+  <p class="pg-mark" aria-hidden="true">Newsboy</p>
+</section>
+
+<!-- ================= 02 — DAWNVEIL ================= -->
+<section class="page project" id="p02">
+  <figure class="bg veil">
+    <img data-src="images/figma/dv-cover.jpg" alt="Dawnveil — physical release">
+    <div class="ph"><span>02</span></div>
+  </figure>
+  <div class="pg-inner">
+    <div class="pg-copy">
+      <p class="kicker anim">Project // 02</p>
+      <h2 class="pg-title anim">Dawnveil</h2>
+      <div class="pg-line anim"></div>
+      <p class="pg-sub anim">Lead Designer/Graphic Designer · Team of 8 · 2025—2026</p>
+      <p class="pg-note anim">A fantasy card game, built on shared element costs and unrestricted deckbuilding — and the first physical set from our studio.</p>
+    </div>
+    <div class="pg-side">
+      <span class="pg-no">02</span>
+      <span class="pg-count">02 / 06</span>
+      <span class="pg-name">Dawnveil — Extensive Card Game</span>
+    </div>
+    <button class="pg-more" type="button" data-open="p02"><span>Details</span><i>↗</i></button>
+  </div>
+  <p class="pg-mark" aria-hidden="true">Dawnveil</p>
+</section>
+
+<!-- ================= 03 — SPORE ROAMER ================= -->
+<section class="page project" id="p03">
+  <figure class="bg">
+    <img data-src="images/figma/sp-cover.jpg" alt="Spore Roamer — level render">
+    <div class="ph"><span>03</span></div>
+  </figure>
+  <div class="pg-inner">
+    <div class="pg-copy">
+      <p class="kicker anim">Project // 03</p>
+      <h2 class="pg-title anim">Spore<br>Roamer</h2>
+      <div class="pg-line anim"></div>
+      <p class="pg-sub anim">Designer/Artist · Solo · 2026</p>
+      <p class="pg-note anim">One level, built in Unreal: ammunition that grows the ground you walk on, in the ruins of a fungal civilisation that left its lights on.</p>
+      <button class="pg-play anim" type="button" data-video="images/video/sp-demo.mp4" data-poster="images/figma/sp-cover.jpg" data-vtitle="Spore Roamer — Level Walkthrough"><i aria-hidden="true"></i><span>Play demo</span><b>10:09</b></button>
+    </div>
+    <div class="pg-side">
+      <span class="pg-no">03</span>
+      <span class="pg-count">03 / 06</span>
+      <span class="pg-name">Spore Roamer — UE Level Design</span>
+    </div>
+    <button class="pg-more" type="button" data-open="p03"><span>Details</span><i>↗</i></button>
+  </div>
+  <p class="pg-mark" aria-hidden="true">Spore</p>
+</section>
+
+<!-- ================= 04 — MUSHROOMING MUSHROOM ================= -->
+<section class="page project" id="p04">
+  <figure class="bg veil-soft">
+    <img data-src="images/figma/mm-cover.jpg" alt="Mushrooming Mushroom — cover">
+    <div class="ph"><span>04</span></div>
+  </figure>
+  <div class="pg-inner">
+    <div class="pg-copy">
+      <p class="kicker anim">Project // 04</p>
+      <h2 class="pg-title anim">Mushrooming<br>Mushroom</h2>
+      <div class="pg-line anim"></div>
+      <p class="pg-sub anim">Designer/Artist · Solo · 2025.8—2025.11</p>
+      <p class="pg-note anim">A farm simulation made in Unity: mushroom people growing mushrooms underground, and a gentle satire on labour, ownership and the systems we work inside.</p>
+      <button class="pg-play anim" type="button" data-video="images/video/mm-demo.mp4" data-poster="images/figma/mm-cover.jpg" data-vtitle="Mushrooming Mushroom — Gameplay Demo"><i aria-hidden="true"></i><span>Play demo</span><b>2:27</b></button>
+    </div>
+    <div class="pg-side">
+      <span class="pg-no">04</span>
+      <span class="pg-count">04 / 06</span>
+      <span class="pg-name">Mushrooming Mushroom — Farm Simulation</span>
+    </div>
+    <button class="pg-more" type="button" data-open="p04"><span>Details</span><i>↗</i></button>
+  </div>
+  <p class="pg-mark" aria-hidden="true">Mushroom</p>
+</section>
+
+<!-- ================= 05 — NOTES FROM A SERENE HORIZON ================= -->
+<section class="page project" id="p05">
+  <figure class="bg veil-soft">
+    <img data-src="images/figma/nh-cover.jpg" alt="Notes from a Serene Horizon — cover">
+    <div class="ph"><span>05</span></div>
+  </figure>
+  <div class="pg-inner">
+    <div class="pg-copy">
+      <p class="kicker anim">Project // 05</p>
+      <h2 class="pg-title anim">Notes from a<br>Serene Horizon</h2>
+      <div class="pg-line anim"></div>
+      <p class="pg-sub anim">Designer/Artist · Solo · 2025.3—2025.8</p>
+      <p class="pg-note anim">A medical clicker-simulation made in Unity about palliative care, iatrogenic harm, and what a good death might mean.</p>
+      <button class="pg-play anim" type="button" data-video="images/video/nh-demo.mp4" data-poster="images/figma/nh-cover.jpg" data-vtitle="Notes from a Serene Horizon — Gameplay Demo"><i aria-hidden="true"></i><span>Play demo</span><b>2:59</b></button>
+    </div>
+    <div class="pg-side">
+      <span class="pg-no">05</span>
+      <span class="pg-count">05 / 06</span>
+      <span class="pg-name">Notes from a Serene Horizon — Medical Sim</span>
+    </div>
+    <button class="pg-more" type="button" data-open="p05"><span>Details</span><i>↗</i></button>
+  </div>
+  <p class="pg-mark" aria-hidden="true">Horizon</p>
+</section>
+
+<!-- ================= 06 — OTHER WORKS ================= -->
+<section class="page project" id="p06">
+  <figure class="bg">
+    <img data-src="images/figma/ow-03.jpg" alt="The Idler in the Song Dynasty — board game">
+    <div class="ph"><span>04</span></div>
+  </figure>
+  <div class="pg-inner">
+    <div class="pg-copy">
+      <p class="kicker anim">Project // 06</p>
+      <h2 class="pg-title anim">Other<br>Works</h2>
+      <div class="pg-line anim"></div>
+      <p class="pg-sub anim">Four smaller projects · 2024—2026</p>
+      <p class="pg-note anim">An app, two jam games and a board game about doing nothing on purpose — everything that didn't need its own chapter.</p>
+    </div>
+    <div class="pg-side">
+      <span class="pg-no">06</span>
+      <span class="pg-count">06 / 06</span>
+      <span class="pg-name">Other Works — Selected Smaller Projects</span>
+    </div>
+    <button class="pg-more" type="button" data-open="p06"><span>Details</span><i>↗</i></button>
+  </div>
+  <p class="pg-mark" aria-hidden="true">Other</p>
+</section>
+
+<!-- ================= 05 — PROFILE ================= -->
+<section class="page profile" id="profile">
+  <div class="pf-grid" aria-hidden="true"></div>
+  <div class="pg-inner">
+    <p class="kicker anim">Profile // 05</p>
+    <h2 class="profile-title anim">Profile</h2>
+    <div class="profile-grid">
+      <div class="profile-txt anim">
+        <p class="profile-lead">
+          I work where art direction and level design meet — the place where a
+          space starts telling you what to do before anything is written.
+        </p>
+        <p>
+          Most of my work starts on paper and ends in an engine. I care about silhouettes,
+          sightlines and the moment a player realises the room was built around them.
+        </p>
+        <p>
+          Currently open to collaboration on projects that need a world built from the
+          ground up, or a level that needs to finally make sense.
+        </p>
+        <ul class="skills">
+          <li>Unreal Engine 5</li><li>Unity</li><li>Blender</li><li>Substance 3D</li>
+          <li>Photoshop</li><li>Procreate</li><li>Level Design</li><li>Tabletop Systems</li>
+        </ul>
+      </div>
+
+      <div class="anim">
+        <dl class="facts">
+          <div><dt>Focus</dt><dd>Level / Environment</dd></div>
+          <div><dt>Second</dt><dd>Art direction</dd></div>
+          <div><dt>Based</dt><dd>China</dd></div>
+          <div><dt>Status</dt><dd>Open to work</dd></div>
+          <div><dt>Projects</dt><dd>04 selected</dd></div>
+        </dl>
+        <!-- 联系方式 / 外链：把 href 换成你的真实地址；不想要某一行就整行删掉 -->
+        <dl class="facts">
+          <div><dt>Mail</dt><dd><a href="mailto:hello@suxiaomu.com">hello@suxiaomu.com</a></dd></div>
+          <div><dt>ArtStation</dt><dd><a href="https://www.artstation.com/" target="_blank" rel="noopener">artstation.com/suxiaomu ↗</a></dd></div>
+          <div><dt>Itch.io</dt><dd><a href="https://suxiaomu.itch.io/" target="_blank" rel="noopener">suxiaomu.itch.io ↗</a></dd></div>
+          <div><dt>Bilibili</dt><dd><a href="https://space.bilibili.com/" target="_blank" rel="noopener">space ↗</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pg-foot">
+    <span>© 2026 Su Xiaomu</span>
+    <span>Portfolio — non-commercial showcase</span>
+    <span>Hand coded · No template</span>
+    <span>Last update — 2026.11</span>
+  </footer>
+</section>
+
+<!-- ==========================================================================
+     详情内容（点右下角 DETAILS 时整块搬进覆盖层）
+     每个项目一个 template；抬头之下，一段 <section class="chap"> 就是一张整页图
+     换图改 <img data-src="...">；现在没有小标题和章节说明，文字都在原稿图里
+     ========================================================================== -->
+
+<!-- ---------- 01 / PROJECTAD ---------- -->
+<template data-detail="p01" data-no="01">
+  <div class="d-head">
+    <p class="kicker">Project // 01</p>
+    <h2 class="d-title">ProjectAD — The Newsboy and the Smith</h2>
+    <p class="d-lead">
+      This is a science-fiction narrative exploration game set in a city being rebuilt after a
+      revolution against a dystopian order. It combines environmental exploration, pollution-clearing
+      puzzles, and character interactions. Throughout its development, I have sought to explore and
+      depict how I believe AI should participate in human work and everyday life, and how, after
+      breaking free from the constraints that bound us, we can build a new way of living.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Role</dt><dd>Designer, Artist</dd></div>
+      <div><dt>Team</dt><dd>1</dd></div>
+      <div><dt>Duration</dt><dd>2023.2—2026.6</dd></div>
+      <div><dt>Engine</dt><dd>Unity</dd></div>
+      <div><dt>Note</dt><dd>Code with AI assistance</dd></div>
+    </dl>
+  </div>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-01.jpg" alt="Inspiration and characters"><div class="ph"><span>Inspiration</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-02.jpg" alt="Other characters"><div class="ph"><span>Characters</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-03.jpg" alt="Game scene and objects"><div class="ph"><span>Scenes</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-04.jpg" alt="Level design and mechanics"><div class="ph"><span>Mechanics</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-05.jpg" alt="Game flow"><div class="ph"><span>Flow</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-06.jpg" alt="Story design"><div class="ph"><span>Story</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-07.jpg" alt="UI design"><div class="ph"><span>Interface</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-08.jpg" alt="Problems and solutions"><div class="ph"><span>Problems</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ad-09.jpg" alt="Exhibition"><div class="ph"><span>Exhibition</span></div></figure>
+  </section>
+</template>
+
+<!-- ---------- 02 / DAWNVEIL ---------- -->
+<template data-detail="p02" data-no="02">
+  <div class="d-head">
+    <p class="kicker">Project // 02</p>
+    <h2 class="d-title">Dawnveil</h2>
+    <p class="d-lead">
+      Dawnveil is a fantasy deckbuilding battle game. Players become battle mages who command the
+      battlefield, collect their favorite characters, unlock card stories, and explore a new world.
+      Now available as a physical release, Dawnveil's first set has been warmly received by Chinese
+      tabletop gamers and won Dice Con's Top 10 Chinese-Designed Board Games of the Year award.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Role</dt><dd>Designer</dd></div>
+      <div><dt>Team</dt><dd>8</dd></div>
+      <div><dt>Duration</dt><dd>2025.12—2026.6</dd></div>
+      <div><dt>Format</dt><dd>Physical card game</dd></div>
+      <div><dt>Note</dt><dd>Artwork with AI assistance</dd></div>
+    </dl>
+  </div>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-01.jpg" alt="Background and inspiration"><div class="ph"><span>Background</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-02.jpg" alt="Card types and card design"><div class="ph"><span>Card types</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-03.jpg" alt="Play field"><div class="ph"><span>Play field</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-04.jpg" alt="Deck construction and element points"><div class="ph"><span>Decks</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-05.jpg" alt="Turn flow"><div class="ph"><span>Turn flow</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-06.jpg" alt="Combat and damage resolution"><div class="ph"><span>Combat</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-07.jpg" alt="Card design details"><div class="ph"><span>Card design</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-08.jpg" alt="Playtests and offline events"><div class="ph"><span>Playtests</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/dv-09.jpg" alt="Publishing and community"><div class="ph"><span>Publishing</span></div></figure>
+  </section>
+</template>
+
+<!-- ---------- 03 / SPORE ROAMER ---------- -->
+<template data-detail="p03" data-no="03">
+  <div class="d-head">
+    <p class="kicker">Project // 03</p>
+    <h2 class="d-title">Spore Roamer — UE Level Design</h2>
+    <p class="d-lead">
+      The story takes place on the ancestral planet of a fungal civilization. Ruins once used for
+      religious rituals and scientific research preserve traces of mysterious energy-harvesting forces.
+      After the civilization left, native animals, plants, and giant fungi reclaimed the buildings.
+      Stranded here after unexpectedly running out of energy, the protagonist is initially trapped by
+      fallen rocks and roots. They must assimilate terrain to find a way through and gather resources
+      to resume their voyage.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Role</dt><dd>Designer, Artist</dd></div>
+      <div><dt>Team</dt><dd>1</dd></div>
+      <div><dt>Duration</dt><dd>2026.8—2026.11</dd></div>
+      <div><dt>Engine</dt><dd>Unreal Engine</dd></div>
+      <div><dt>Note</dt><dd>Code with AI assistance</dd></div>
+    </dl>
+  </div>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-01.jpg" alt="Scene overview"><div class="ph"><span>Overview</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-02.jpg" alt="Design details"><div class="ph"><span>Key</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-03.jpg" alt="Pools and terrain"><div class="ph"><span>Water</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-04.jpg" alt="Flying enemy arena"><div class="ph"><span>Combat</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-05.jpg" alt="Upper temple"><div class="ph"><span>Temple</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-06.jpg" alt="End game"><div class="ph"><span>End game</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-07.jpg" alt="Items and enemies"><div class="ph"><span>Systems</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-08.jpg" alt="Game flow and map design"><div class="ph"><span>Map</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-09.jpg" alt="Blueprints and problem solving"><div class="ph"><span>Blueprints</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-cover.jpg" alt="Level render"><div class="ph"><span>Render</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/sp-11.jpg" alt="Credits"><div class="ph"><span>Credits</span></div></figure>
+  </section>
+</template>
+
+<!-- ---------- 04 / MUSHROOMING MUSHROOM ---------- -->
+<template data-detail="p04" data-no="04">
+  <div class="d-head">
+    <p class="kicker">Project // 04</p>
+    <h2 class="d-title">Mushrooming Mushroom</h2>
+    <p class="d-lead">
+      A farm simulation game made with the Unity engine. In the early design stage I found the idea
+      of mushroom people growing mushrooms very interesting, and wanted to create a "knowing smile"
+      experience that combines gameplay and world-building, while also offering gentle satire on some
+      real-world issues. I designed the gameplay and systems, and created all the art assets.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Role</dt><dd>Designer, Artist</dd></div>
+      <div><dt>Team</dt><dd>1</dd></div>
+      <div><dt>Duration</dt><dd>2025.8—2025.11</dd></div>
+      <div><dt>Engine</dt><dd>Unity</dd></div>
+    </dl>
+  </div>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/mm-01.jpg" alt="Reference, background and market analysis"><div class="ph"><span>Reference</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/mm-02.jpg" alt="Mechanics: planting, exploration, elevator"><div class="ph"><span>Mechanics</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/mm-03.jpg" alt="Aesthetics, game flow and story design"><div class="ph"><span>Flow</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/mm-04.jpg" alt="Game art: characters and props"><div class="ph"><span>Art</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/mm-05.jpg" alt="In-game interface breakdown"><div class="ph"><span>UI</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/mm-06.jpg" alt="Screens and gameplay captures"><div class="ph"><span>Screens</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/mm-07.jpg" alt="Code and level structure"><div class="ph"><span>Code</span></div></figure>
+  </section>
+
+</template>
+
+<!-- ---------- 05 / NOTES FROM A SERENE HORIZON ---------- -->
+<template data-detail="p05" data-no="05">
+  <div class="d-head">
+    <p class="kicker">Project // 05</p>
+    <h2 class="d-title">Notes from a Serene Horizon</h2>
+    <p class="d-lead">
+      A medical clicker-simulation game developed with the Unity engine. The primary goal of the
+      project is to introduce the concepts of palliative and hospice care, and to explore issues such
+      as iatrogenic harm and the modern significance of a "good death". On this project I was
+      responsible for the gameplay design, narrative writing, and art direction.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Role</dt><dd>Designer, Artist</dd></div>
+      <div><dt>Team</dt><dd>1</dd></div>
+      <div><dt>Duration</dt><dd>2025.3—2025.8</dd></div>
+      <div><dt>Engine</dt><dd>Unity</dd></div>
+    </dl>
+  </div>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/nh-01.jpg" alt="Reference, background story and market"><div class="ph"><span>Reference</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/nh-02.jpg" alt="Mechanics, items and care cards"><div class="ph"><span>Mechanics</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/nh-03.jpg" alt="Interface and treatment systems"><div class="ph"><span>UI</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/nh-04.jpg" alt="Narrative and dialogue"><div class="ph"><span>Narrative</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/nh-05.jpg" alt="Art and scene design"><div class="ph"><span>Art</span></div></figure>
+  </section>
+
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/nh-06.jpg" alt="Ending and final scenes"><div class="ph"><span>Ending</span></div></figure>
+  </section>
+
+</template>
+
+<!-- ---------- 06 / OTHER WORKS ---------- -->
+<template data-detail="p06" data-no="06">
+  <div class="d-head">
+    <p class="kicker">Project // 06</p>
+    <h2 class="d-title">Other Works</h2>
+    <p class="d-lead">
+      Four smaller projects from between the big ones: a horticultural-therapy app, two game jam
+      builds, and a board game about doing nothing on purpose. Each one taught a single thing
+      the larger projects then needed.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Entries</dt><dd>04</dd></div>
+      <div><dt>Years</dt><dd>2024—2026</dd></div>
+      <div><dt>Role</dt><dd>Various</dd></div>
+    </dl>
+  </div>
+
+  <div class="works">
+    <button class="work" type="button" data-sub="ow1">
+      <figure class="media"><img data-src="images/figma/ow-01.jpg" alt="Run Plants Run"><div class="ph"><span>01</span></div></figure>
+      <div class="work-body">
+        <span class="work-year">Nov 2024</span>
+        <h4>Run Plants Run</h4>
+        <p>Horticultural therapy smart healing app.</p>
+        <span class="go">View <i>↗</i></span>
+      </div>
+    </button>
+
+    <button class="work" type="button" data-sub="ow2">
+      <figure class="media"><img data-src="images/figma/ow-02.jpg" alt="Light in the Desperate"><div class="ph"><span>02</span></div></figure>
+      <div class="work-body">
+        <span class="work-year">Nov 2024</span>
+        <h4>Light in the Desperate</h4>
+        <p>TapTap Spotlight Game Jam project.</p>
+        <span class="go">View <i>↗</i></span>
+      </div>
+    </button>
+
+    <button class="work" type="button" data-sub="ow3">
+      <figure class="media"><img data-src="images/figma/ow-03.jpg" alt="The Idler in the Song Dynasty"><div class="ph"><span>03</span></div></figure>
+      <div class="work-body">
+        <span class="work-year">Feb 2025</span>
+        <h4>The Idler in the Song Dynasty</h4>
+        <p>Board game.</p>
+        <span class="go">View <i>↗</i></span>
+      </div>
+    </button>
+
+    <button class="work" type="button" data-sub="ow4">
+      <figure class="media"><img data-src="images/figma/ow-04.jpg" alt="Scale"><div class="ph"><span>04</span></div></figure>
+      <div class="work-body">
+        <span class="work-year">Jul 2026</span>
+        <h4>Scale</h4>
+        <p>GMTK Game Jam project.</p>
+        <span class="go">View <i>↗</i></span>
+      </div>
+    </button>
+  </div>
+</template>
+
+<!-- ---------- 04.1 / RUN PLANTS RUN ---------- -->
+<template data-detail="ow1" data-no="06.1" data-title="Run Plants Run" data-back="p06">
+  <div class="d-head">
+    <p class="kicker">Other Works // 01</p>
+    <h2 class="d-title">Run Plants Run</h2>
+    <p class="d-lead">
+      A smart healing app built around horticultural therapy: plant identification, a garden that
+      grows alongside the user, and a desktop companion for the days between sessions.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Year</dt><dd>2024.11</dd></div>
+      <div><dt>Type</dt><dd>Product / App</dd></div>
+      <div><dt>Scope</dt><dd>Interface &amp; illustration</dd></div>
+    </dl>
+  </div>
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ow-01.jpg" alt="Run Plants Run screens"><div class="ph"><span>Screens</span></div></figure>
+  </section>
+</template>
+
+<!-- ---------- 04.2 / LIGHT IN THE DESPERATE ---------- -->
+<template data-detail="ow2" data-no="06.2" data-title="Light in the Desperate" data-back="p06">
+  <div class="d-head">
+    <p class="kicker">Other Works // 02</p>
+    <h2 class="d-title">Light in the Desperate</h2>
+    <p class="d-lead">
+      A TapTap Spotlight Game Jam entry, made in a weekend. Two captures from the build — the
+      rest of it lives in the dark where it belongs.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Year</dt><dd>2024.11</dd></div>
+      <div><dt>Type</dt><dd>Game jam</dd></div>
+      <div><dt>Host</dt><dd>TapTap Spotlight</dd></div>
+    </dl>
+  </div>
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ow-02.jpg" alt="Light in the Desperate screens"><div class="ph"><span>In-game</span></div></figure>
+  </section>
+</template>
+
+<!-- ---------- 04.3 / THE IDLER IN THE SONG DYNASTY ---------- -->
+<template data-detail="ow3" data-no="06.3" data-title="The Idler in the Song Dynasty" data-back="p06">
+  <div class="d-head">
+    <p class="kicker">Other Works // 03</p>
+    <h2 class="d-title">The Idler in the Song Dynasty</h2>
+    <p class="d-lead">
+      A board game about Song-dynasty pastimes — tea, incense, painting, and the quiet art of
+      doing nothing on purpose. A round board, a handful of tokens, and a table set for four.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Year</dt><dd>2025.02</dd></div>
+      <div><dt>Type</dt><dd>Board game</dd></div>
+      <div><dt>Scope</dt><dd>Design &amp; production</dd></div>
+    </dl>
+  </div>
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ow-03.jpg" alt="The Idler in the Song Dynasty board"><div class="ph"><span>Board</span></div></figure>
+  </section>
+</template>
+
+<!-- ---------- 04.4 / SCALE ---------- -->
+<template data-detail="ow4" data-no="06.4" data-title="Scale" data-back="p06">
+  <div class="d-head">
+    <p class="kicker">Other Works // 04</p>
+    <h2 class="d-title">Scale</h2>
+    <p class="d-lead">
+      A GMTK Game Jam project built around a single rule about size, made in forty-eight hours
+      and shown afterwards at the exhibition booth.
+    </p>
+    <dl class="d-meta">
+      <div><dt>Year</dt><dd>2026.07</dd></div>
+      <div><dt>Type</dt><dd>Game jam</dd></div>
+      <div><dt>Host</dt><dd>GMTK</dd></div>
+    </dl>
+  </div>
+  <section class="chap">
+    <figure class="media shot"><img data-src="images/figma/ow-04.jpg" alt="Scale at the exhibition"><div class="ph"><span>Booth</span></div></figure>
+  </section>
+</template>
+
+<!-- ================= 详情覆盖层 ================= -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Project details">
+  <div class="sheet-bar">
+    <button class="sheet-back" type="button" id="sheetBack">← Back</button>
+    <span class="sheet-no" id="sheetNo">01</span>
+    <span class="sheet-title" id="sheetTitle">Details</span>
+    <div class="sheet-actions">
+      <a class="sheet-open" id="sheetOpen" href="#" target="_blank" rel="noopener"><span>Open</span><i>↗</i></a>
+      <button class="sheet-close" type="button" id="sheetClose">Close ✕</button>
+    </div>
+  </div>
+  <div class="sheet-scroll" id="sheetScroll">
+    <div class="sheet-inner" id="sheetInner"></div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" type="button">Close ✕</button>
+  <img alt="">
+</div>
+
+<!-- 游戏演示视频播放器（封面 Play demo 打开） -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodalTitle">
+  <button class="vmodal-close" type="button">Close ✕</button>
+  <div class="vmodal-box">
+    <p class="vmodal-title" id="vmodalTitle"></p>
+    <video id="vmodalVideo" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ---------- 图片加载：jpg / png / webp 自动依次尝试 ---------- */
+function watchImage(img){
+  var box = img.closest('.media') || img.closest('.bg') || img.closest('.hero-face');
+  if(!box) return;
+
+  var start = img.dataset.src || img.getAttribute('src');
+  if(!start) return;
+
+  var base = start.replace(/\.[a-z0-9]+$/i, '');
+  var list = [start, base + '.png', base + '.webp'];
+  var i = 0;
+
+  img.addEventListener('load', function(){ box.classList.add('has-img'); });
+  img.addEventListener('error', function(){
+    i++;
+    if(i < list.length){ img.src = list[i]; }
+    else { img.remove(); }
+  });
+
+  if(img.getAttribute('src') !== list[0]) img.src = list[0];
+}
+document.querySelectorAll('.bg img, .hero-face img').forEach(watchImage);
+
+/* 取元素里的纯文字：<br> 在 textContent 里会被吃掉，这里先换成空格 */
+function plainText(el){
+  if(!el) return '';
+  return el.innerHTML
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/* ---------- 背景视频：有文件就自动播放，没有就静默退回封面图 ----------
+   只在该屏进入视口时才加载，离开就暂停 —— 多个页面的视频不会一起跑 */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.bg[data-video]'));
+  if(!boxes.length) return;
+
+  function play(v){
+    if(!v || reduce.matches) return;
+    var pr = v.play();
+    if(pr && pr.catch) pr.catch(function(){});
+  }
+  function stop(v){ if(v && !v.paused) v.pause(); }
+
+  function make(box){
+    if(box._vid) return box._vid;
+    if(box.dataset.vfailed === '1') return null;
+
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    v.setAttribute('aria-hidden','true');
+    v.preload = 'auto';
+    v.src = box.dataset.video || '';
+
+    v.addEventListener('playing', function(){ box.classList.add('has-video'); });
+    v.addEventListener('error', function(){
+      box.dataset.vfailed = '1';
+      box.classList.remove('has-video');
+      if(v.parentNode) v.parentNode.removeChild(v);
+      box._vid = null;
+    });
+
+    /* 插到最前面：底色层在渐变遮罩之下，文字才能压住视频 */
+    box.insertBefore(v, box.firstChild);
+    box._vid = v;
+    return v;
+  }
+
+  if(!('IntersectionObserver' in window)){
+    boxes.forEach(function(b){ play(make(b)); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var box = en.target;
+      if(en.isIntersecting) play(make(box));
+      else stop(box._vid);
+    });
+  }, {threshold:.12});
+
+  boxes.forEach(function(b){ io.observe(b); });
+})();
+
+/* ---------- 详情里的视频：mp4 或 B 站/YouTube 链接都支持 ---------- */
+function mountVideos(root){
+  root.querySelectorAll('.media.video[data-video]').forEach(function(box){
+    if(box.dataset.mounted === '1') return;
+    box.dataset.mounted = '1';
+
+    var src = box.dataset.video;
+
+    /* 外链视频：直接嵌 iframe */
+    if(/^https?:|^\/\//i.test(src)){
+      var f = document.createElement('iframe');
+      f.src = src;
+      f.loading = 'lazy';
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen','');
+      f.setAttribute('frameborder','0');
+      f.addEventListener('load', function(){ box.classList.add('has-video'); });
+      box.appendChild(f);
+      return;
+    }
+
+    var v = document.createElement('video');
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = 'metadata';
+    if(box.dataset.poster) v.poster = box.dataset.poster;
+    v.src = src;
+
+    v.addEventListener('loadedmetadata', function(){ box.classList.add('has-video'); });
+    v.addEventListener('error', function(){ box.remove(); });   /* 没文件就整块消失 */
+    box.appendChild(v);
+  });
+}
+
+/* ---------- 当前屏判定：进入视口就播进场动画 + 更新侧栏 ---------- */
+(function(){
+  var pages = document.querySelectorAll('.page');
+  var railLinks = document.querySelectorAll('.rail a');
+  var railMap = {};
+  railLinks.forEach(function(a){ railMap[a.dataset.rail] = a; });
+
+  if(!('IntersectionObserver' in window)){
+    pages.forEach(function(p){ p.classList.add('active'); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('active');
+        var a = railMap[en.target.id];
+        if(a){
+          railLinks.forEach(function(x){ x.classList.remove('active'); });
+          a.classList.add('active');
+        }
+      }
+    });
+  }, {threshold:.55});
+
+  pages.forEach(function(p){ io.observe(p); });
+})();
+
+/* ---------- 顶栏状态 + 阅读进度 ---------- */
+(function(){
+  var bar = document.getElementById('topbar');
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    bar.classList.toggle('scrolled', window.scrollY > 30);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+
+/* ---------- 详情覆盖层 ----------
+   封面屏的 DETAILS → 打开项目详情
+   Other Works 里的四个作品 → 打开二级详情，顶部出现「← Back」回上一级
+   详情顶部自动生成章节目录，点一下跳到对应章节 */
+(function(){
+  var sheet    = document.getElementById('sheet');
+  var inner    = document.getElementById('sheetInner');
+  var scrollEl = document.getElementById('sheetScroll');
+  var noEl     = document.getElementById('sheetNo');
+  var titleEl  = document.getElementById('sheetTitle');
+  var closeBtn = document.getElementById('sheetClose');
+  var backBtn  = document.getElementById('sheetBack');
+  var openLink = document.getElementById('sheetOpen');
+  var savedY = 0;
+  var lastFocus = null;
+  var backTo = null;
+  var isOpen = false;
+
+  function lock(){
+    if(isOpen) return;
+    savedY = window.scrollY;
+    document.documentElement.classList.add('locked');
+    isOpen = true;
+  }
+  function unlock(){
+    document.documentElement.classList.remove('locked');
+    window.scrollTo({top:savedY, behavior:'instant'});
+    isOpen = false;
+  }
+
+  /* 章节目录 */
+  function buildToc(id){
+    var chaps = inner.querySelectorAll('.chap');
+    if(chaps.length < 2) return;
+
+    var toc = document.createElement('div');
+    toc.className = 'd-toc';
+
+    chaps.forEach(function(chap, i){
+      var h3 = chap.querySelector('h3');
+      if(!h3) return;
+      var anchor = 'c-' + id + '-' + (i + 1);
+      chap.id = anchor;
+
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.goto = anchor;
+      /* 目录编号优先用章节自带的 chap-no，删掉某章标题后不会错位 */
+      var noEl = chap.querySelector('.chap-no');
+      var no = noEl ? plainText(noEl) : String(i + 1).padStart(2, '0');
+      b.innerHTML = '<b>' + no + '</b>' + plainText(h3);
+      toc.appendChild(b);
+    });
+
+    /* 一章标题都没有时（详情里只留图），不插入空目录 */
+    if(!toc.children.length) return;
+
+    var head = inner.querySelector('.d-head');
+    if(head && head.nextSibling) inner.insertBefore(toc, head.nextSibling);
+    else inner.insertBefore(toc, inner.firstChild);
+  }
+
+  function render(id){
+    var tpl = document.querySelector('template[data-detail="' + id + '"]');
+    if(!tpl) return;
+
+    var page = document.getElementById(id);
+
+    inner.innerHTML = '';
+    inner.appendChild(tpl.content.cloneNode(true));
+    inner.querySelectorAll('img[data-src]').forEach(watchImage);
+    mountVideos(inner);
+    buildToc(id);
+
+    /* 标题与编号：二级页用 template 自己的 data-title / data-no */
+    if(page){
+      var no = page.querySelector('.pg-no');
+      var t = page.querySelector('.pg-title');
+      noEl.textContent = no ? no.textContent : '';
+      titleEl.textContent = plainText(t);
+    } else {
+      noEl.textContent = tpl.dataset.no || '';
+      titleEl.textContent = tpl.dataset.title || '';
+    }
+
+    /* 二级页回到上一级 */
+    backTo = tpl.dataset.back || null;
+    backBtn.classList.toggle('on', !!backTo);
+
+    /* 外链按钮：主屏上的 data-link；为空则隐藏 */
+    var href = page ? page.dataset.link : '';
+    if(href){
+      openLink.href = href;
+      openLink.querySelector('span').textContent = (page.dataset.linkLabel || 'Open');
+      openLink.classList.add('on');
+    } else {
+      openLink.classList.remove('on');
+      openLink.removeAttribute('href');
+    }
+
+    /* 底部上一项 / 下一项：只在主项目页出现 */
+    var old = inner.querySelector('.d-nav');
+    if(old) old.remove();
+
+    if(page){
+      var ids = Array.prototype.map.call(document.querySelectorAll('.page.project'), function(el){ return el.id; });
+      var idx = ids.indexOf(id);
+
+      function labelOf(pid){
+        var pg = document.getElementById(pid);
+        var t = pg ? pg.querySelector('.pg-title') : null;
+        return t ? plainText(t) : pid;
+      }
+
+      var nav = document.createElement('div');
+      nav.className = 'd-nav';
+
+      if(idx > 0){
+        var a1 = document.createElement('a');
+        a1.href = '#' + ids[idx-1];
+        a1.dataset.jump = ids[idx-1];
+        a1.innerHTML = '← ' + ids[idx-1].replace('p','') + ' / ' + labelOf(ids[idx-1]);
+        nav.appendChild(a1);
+      }
+      if(idx > -1 && idx < ids.length - 1){
+        var a2 = document.createElement('a');
+        a2.href = '#' + ids[idx+1];
+        a2.dataset.jump = ids[idx+1];
+        a2.className = 'nxt';
+        a2.innerHTML = ids[idx+1].replace('p','') + ' / ' + labelOf(ids[idx+1]) + ' →';
+        nav.appendChild(a2);
+      }
+      if(nav.children.length) inner.appendChild(nav);
+    }
+
+    scrollEl.scrollTop = 0;
+  }
+
+  function open(id){
+    var tpl = document.querySelector('template[data-detail="' + id + '"]');
+    if(!tpl) return;
+
+    render(id);
+
+    if(!isOpen){
+      lastFocus = document.activeElement;
+      lock();
+    }
+    sheet.classList.add('on');
+    closeBtn.focus();
+  }
+
+  function close(){
+    sheet.classList.remove('on');
+    unlock();
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* 打开按钮 */
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ open(btn.dataset.open); });
+  });
+
+  /* Other Works 里的二级作品页 */
+  inner.addEventListener('click', function(e){
+    var sub = e.target.closest('[data-sub]');
+    if(sub){ e.preventDefault(); open(sub.dataset.sub); return; }
+
+    var jump = e.target.closest('[data-goto]');
+    if(jump){
+      e.preventDefault();
+      var el = document.getElementById(jump.dataset.goto);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+  });
+
+  backBtn.addEventListener('click', function(){
+    if(backTo) open(backTo);
+  });
+
+  closeBtn.addEventListener('click', close);
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && sheet.classList.contains('on')) close();
+  });
+
+  /* 详情底部的上一项 / 下一项：关掉覆盖层并跳到那一屏 */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('.d-nav a') : null;
+    if(!a) return;
+    e.preventDefault();
+    var target = document.getElementById(a.dataset.jump);
+    sheet.classList.remove('on');
+    document.documentElement.classList.remove('locked');
+    isOpen = false;
+    if(target) window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY, behavior:'smooth'});
+  });
+
+  /* 点击覆盖层空白处（非内容区）也关闭 */
+  sheet.addEventListener('click', function(e){
+    if(e.target === sheet) close();
+  });
+})();
+
+/* ---------- 灯箱 ---------- */
+(function(){
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  var closeBtn = lb.querySelector('.lb-close');
+
+  function open(src, alt){
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('on');
+  }
+  function close(){
+    lb.classList.remove('on');
+    setTimeout(function(){ lbImg.removeAttribute('src'); }, 400);
+  }
+
+  document.addEventListener('click', function(e){
+    var img = e.target.closest('.media img');
+    if(img && img.complete && img.naturalWidth > 0){
+      open(img.currentSrc || img.src, img.alt);
+      return;
+    }
+    if(e.target === lb || e.target === closeBtn || e.target === lbImg) close();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lb.classList.contains('on')) close();
+  });
+})();
+
+/* ---------- 游戏演示视频 ----------
+   封面 PLAY DEMO → 全屏播放器；关闭时释放 src，别在后台继续拉流 */
+(function(){
+  var modal    = document.getElementById('vmodal');
+  if(!modal) return;
+  var video    = document.getElementById('vmodalVideo');
+  var titleEl  = document.getElementById('vmodalTitle');
+  var closeBtn = modal.querySelector('.vmodal-close');
+  var savedY = 0, isOpen = false, lastFocus = null;
+
+  function open(btn){
+    savedY = window.scrollY;
+    titleEl.textContent = btn.dataset.vtitle || '';
+    video.poster = btn.dataset.poster || '';
+    video.src = btn.dataset.video;
+    modal.classList.add('on');
+    document.documentElement.classList.add('locked');
+    isOpen = true;
+    lastFocus = btn;
+    var p = video.play();
+    if(p && p.catch) p.catch(function(){});
+    closeBtn.focus();
+  }
+
+  function close(){
+    if(!isOpen) return;
+    isOpen = false;
+    modal.classList.remove('on');
+    document.documentElement.classList.remove('locked');
+    video.pause();
+    window.scrollTo({top:savedY, behavior:'instant'});
+    setTimeout(function(){
+      if(isOpen) return;
+      video.removeAttribute('src');
+      video.removeAttribute('poster');
+      video.load();
+    }, 420);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('[data-video]').forEach(function(btn){
+    btn.addEventListener('click', function(){ open(btn); });
+  });
+
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if(e.target === modal) close(); });
+
+  document.addEventListener('keydown', function(e){
+    if(!isOpen) return;
+    if(e.key === 'Escape'){ e.preventDefault(); close(); return; }
+    /* 播放器开着时，翻屏的快捷键别抢走视频的方向键 / 空格 */
+    if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End'].indexOf(e.key) > -1){
+      e.stopPropagation();
+    }
+  }, true);
+})();
+
+/* ---------- 光标 ---------- */
+(function(){
+  var cur = document.getElementById('cursor');
+  if(!cur) return;
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+
+  var mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
+
+  window.addEventListener('mousemove', function(e){
+    mx = e.clientX; my = e.clientY; cur.classList.add('on');
+  });
+  document.addEventListener('mouseleave', function(){ cur.classList.remove('on'); });
+
+  document.querySelectorAll('a, button, .media img').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ cur.style.width = '34px'; cur.style.height = '34px'; });
+    el.addEventListener('mouseleave', function(){ cur.style.width = '14px'; cur.style.height = '14px'; });
+  });
+
+  (function loop(){
+    cx += (mx - cx) * 0.22;
+    cy += (my - cy) * 0.22;
+    cur.style.left = cx + 'px';
+    cur.style.top = cy + 'px';
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>

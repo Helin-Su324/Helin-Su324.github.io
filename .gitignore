@@ -1,0 +1,25 @@
+# 只发布网页真正用到的东西，其余留在本地
+# —— 下面这些都不被 index.html 引用，且体积大，git 里不需要
+
+images/_source-png/
+images/from-figma/
+images/vol2宣传片定稿校对.mp4
+images/01-newsboy-cover.jpg
+images/01-newsboy-cover.png
+images/portrait.jpg
+images/figma/ow-cover.jpg
+images/video/sp-demo-hq.mp4
+
+# 工作文件
+作品集文案与图片对照表.xlsx
+改文字教程.md
+images/README.txt
+.workbuddy/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 生成表格的临时脚本
+.作品集文案与图片对照表.ref/
