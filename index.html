@@ -557,6 +557,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .media.video.has-video iframe{opacity:1}
 .media.video.has-video .ph{opacity:0}
 
+/* 手机竖屏截图墙（Run Plants Run）：成品界面在上，线框流程在下 */
+.shots{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(10px,1.3vw,16px);margin-top:clamp(16px,2.4vh,26px);
+}
+.shots .media{aspect-ratio:590/1278;background:#fff}
+.shots .media img{object-fit:cover;object-position:center top}
+.shots .media.has-img img:hover{transform:scale(1.02)}
+.shots+.shots{margin-top:clamp(26px,4.2vh,46px)}
+@media(max-width:900px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.shots{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .d-grid{
   display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   gap:clamp(24px,4vw,68px);margin-top:clamp(24px,3.4vh,40px);
@@ -1383,7 +1395,40 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </dl>
   </div>
   <section class="chap">
-    <figure class="media shot"><img data-src="images/figma/ow-01.jpg" alt="Run Plants Run screens"><div class="ph"><span>Screens</span></div></figure>
+    <div class="shots">
+      <figure class="media"><img data-src="images/figma/rp-01.jpg" alt="Pictorial book — plant encyclopaedia by category"><div class="ph"><span>Screens</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-02.jpg" alt="Identify a plant with the camera"><div class="ph"><span>Screens</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-03.jpg" alt="Greenhouse — location scene"><div class="ph"><span>Screens</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-04.jpg" alt="Desktop — plants on a shelf"><div class="ph"><span>Screens</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-05.jpg" alt="Plants nearby"><div class="ph"><span>Screens</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-06.jpg" alt="Core plant — growth detail"><div class="ph"><span>Screens</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-07.jpg" alt="Identification result"><div class="ph"><span>Screens</span></div></figure>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="shots">
+      <figure class="media"><img data-src="images/figma/rp-08.jpg" alt="Wireframe — home, my garden"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-09.jpg" alt="Wireframe — profile"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-10.jpg" alt="Wireframe — categories"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-11.jpg" alt="Wireframe — pictorial book grid"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-12.jpg" alt="Wireframe — entry detail"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-13.jpg" alt="Wireframe — regional atlas"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-14.jpg" alt="Wireframe — garden system map"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-15.jpg" alt="Wireframe — core plants"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-16.jpg" alt="Wireframe — camera capture"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-17.jpg" alt="Wireframe — identification result"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-18.jpg" alt="Wireframe — location select"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-19.jpg" alt="Wireframe — garden, desktop"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-20.jpg" alt="Wireframe — garden, greenhouse"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-21.jpg" alt="Wireframe — garden, balcony"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-22.jpg" alt="Wireframe — lock screen focus timer"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-23.jpg" alt="Wireframe — leaf shop"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-24.jpg" alt="Wireframe — friends list"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-25.jpg" alt="Wireframe — friend expressions"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-26.jpg" alt="Wireframe — send a plant to a friend"><div class="ph"><span>Wireframe</span></div></figure>
+      <figure class="media"><img data-src="images/figma/rp-27.jpg" alt="Wireframe — settings"><div class="ph"><span>Wireframe</span></div></figure>
+    </div>
   </section>
 </template>
 
