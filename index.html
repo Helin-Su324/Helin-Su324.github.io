@@ -502,6 +502,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .d-meta div{min-width:96px}
 .d-meta dt{font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-3)}
 .d-meta dd{margin:5px 0 0;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.d-meta a{
+  display:inline-flex;align-items:center;gap:5px;
+  border-bottom:1px solid var(--line-2);padding-bottom:1px;
+  transition:color .3s,border-color .3s;
+}
+.d-meta a:hover{color:#fff;border-color:var(--ink)}
+.d-meta a i{font-style:normal;font-size:.72em;transition:transform .3s var(--ease)}
+.d-meta a:hover i{transform:translate(2px,-2px)}
 
 /* 章节目录（自动生成） */
 .d-toc{
@@ -1445,6 +1453,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div><dt>Year</dt><dd>2024.11</dd></div>
       <div><dt>Type</dt><dd>Game jam</dd></div>
       <div><dt>Host</dt><dd>TapTap Spotlight</dd></div>
+      <div><dt>Link</dt><dd><a href="https://www.taptap.cn/app/725760" target="_blank" rel="noopener">TapTap <i>↗</i></a></dd></div>
     </dl>
   </div>
   <section class="chap">
