@@ -760,6 +760,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-width:860px), (max-height:620px){
   html{scroll-snap-type:none}
   .page{height:auto;min-height:0;padding-bottom:0}
+  /* 首页文案短，窄屏下若按内容撑高，下一屏海报会从底部透出来 */
+  .hero{min-height:100svh}
   .pg-inner{padding:96px var(--pad) 44px;justify-content:flex-start;gap:0}
   .pg-title{font-size:clamp(1.9rem,8.4vw,3rem)}
   /* 移动端屏幕窄，右侧编号整块隐藏（编号信息已由顶部 PROJECT // 0X 承担） */
@@ -845,7 +847,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <p class="kicker anim">Portfolio // 2026</p>
       <h1 class="hero-title anim">Su<br>Xiaomu</h1>
       <p class="hero-role anim"><span>Artist</span><span class="sep"></span><span>Game Designer</span></p>
-      <p class="pg-note anim">Thanks for visiting my page.</p>
+      <p class="pg-note anim">Thanks for visiting my page.<br>I hold a simple trust in this world — that my work, together with it, will make everything a little better.</p>
     </div>
 
     <dl class="hero-stats anim">
