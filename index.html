@@ -325,6 +325,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pg-play:hover b{color:rgba(12,12,12,.62)}
 .pg-play:hover i{transform:translateX(2px)}
 
+/* 封面：外部链接（B 站 / itch 等），与 PLAY DEMO 同款盒子 */
+.pg-link{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-top:clamp(18px,2.6vh,30px);
+  padding:12px 18px 12px 20px;border:1px solid var(--line-2);
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
+  background:rgba(12,12,12,.32);backdrop-filter:blur(6px);
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s,gap .4s var(--ease);
+}
+.pg-link i{font-style:normal;transition:transform .4s var(--ease)}
+.pg-link:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);gap:16px}
+.pg-link:hover i{transform:translate(2px,-2px)}
+
 /* 底部巨型水印 */
 .pg-mark{
   position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;
@@ -883,6 +896,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="pg-line anim"></div>
       <p class="pg-sub anim">Lead Designer/Graphic Designer · Team of 8 · 2025—2026</p>
       <p class="pg-note anim">A fantasy card game, built on shared element costs and unrestricted deckbuilding — and the first physical set from our studio.</p>
+      <a class="pg-link anim" href="https://space.bilibili.com/3691008036440837" target="_blank" rel="noopener"><span>Bilibili</span><i>↗</i></a>
     </div>
     <div class="pg-side">
       <span class="pg-no">02</span>
