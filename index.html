@@ -450,6 +450,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .facts dd{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-1)}
 .facts dd a{color:var(--gray-1);border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .3s,border-color .3s}
 .facts dd a:hover{color:var(--ink);border-bottom-color:var(--line-2)}
+/* 邮箱全部大写不好认，单独取消大写 */
+.facts dd a[href^="mailto:"]{text-transform:none;letter-spacing:.02em}
 .facts + .facts{margin-top:clamp(16px,2.4vh,28px)}
 
 /* ---------- 详情覆盖层（详情页） ---------- */
@@ -1045,10 +1047,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </dl>
         <!-- 联系方式 / 外链：把 href 换成你的真实地址；不想要某一行就整行删掉 -->
         <dl class="facts">
-          <div><dt>Mail</dt><dd><a href="mailto:hello@suxiaomu.com">hello@suxiaomu.com</a></dd></div>
-          <div><dt>ArtStation</dt><dd><a href="https://www.artstation.com/" target="_blank" rel="noopener">artstation.com/suxiaomu ↗</a></dd></div>
-          <div><dt>Itch.io</dt><dd><a href="https://suxiaomu.itch.io/" target="_blank" rel="noopener">suxiaomu.itch.io ↗</a></dd></div>
-          <div><dt>Bilibili</dt><dd><a href="https://space.bilibili.com/" target="_blank" rel="noopener">space ↗</a></dd></div>
+          <div><dt>Mail</dt><dd><a href="mailto:helin_su@163.com">helin_su@163.com</a></dd></div>
+          <div><dt>Itch.io</dt><dd><a href="https://helin0324.itch.io/" target="_blank" rel="noopener">helin0324.itch.io ↗</a></dd></div>
+          <div><dt>Rednote</dt><dd><a href="https://xhslink.cn/o/1ZwKw2tpBkb" target="_blank" rel="noopener">xiaohongshu ↗</a></dd></div>
+          <div><dt>Bilibili</dt><dd><a href="https://space.bilibili.com/3691008036440837" target="_blank" rel="noopener">space.bilibili ↗</a></dd></div>
         </dl>
       </div>
     </div>
@@ -1058,7 +1060,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <span>© 2026 Su Xiaomu</span>
     <span>Portfolio — non-commercial showcase</span>
     <span>Hand coded · No template</span>
-    <span>Last update — 2026.11</span>
+    <span>Last update — 2026.12</span>
   </footer>
 </section>
 
